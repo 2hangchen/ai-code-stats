@@ -1,0 +1,109 @@
+{
+  "name": "ai-code-stats",
+  "displayName": "AI Code Stats",
+  "description": "A VSCode extension for code statistics",
+  "version": "0.0.1",
+  "publisher": "Zhangchen",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/2hangchen/ai-code-stats"
+  },
+  "homepage": "https://2hangchen.github.io/ai-code-stats",
+  "bugs": {
+    "url": "https://github.com/2hangchen/ai-code-stats/issues",
+    "email": "85749695@qq.com"
+  },
+  "engines": {
+    "vscode": "^1.99.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "ai-code-stats.showStats",
+        "title": "Show AI Code Statistics",
+        "category": "AI Code Stats",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "ai-code-stats.refreshStats",
+        "title": "Refresh AI Code Statistics",
+        "category": "AI Code Stats",
+        "icon": "$(refresh)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "ai-code-stats",
+          "title": "AI Code Stats",
+          "icon": "$(graph)"
+        }
+      ]
+    },
+    "views": {
+      "ai-code-stats": [
+        {
+          "id": "ai-code-stats",
+          "name": "AI Code Stats",
+          "when": "true"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "ai-code-stats.refreshStats",
+          "when": "view == ai-code-stats",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "vscode.open",
+          "when": "view == ai-code-stats && viewItem == aiStatsFile",
+          "group": "inline"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "ai-code-stats.showStats",
+          "title": "AI Code Stats: Show Statistics"
+        },
+        {
+          "command": "ai-code-stats.refreshStats",
+          "title": "AI Code Stats: Refresh Statistics"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "pnpm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "pnpm run compile && pnpm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js",
+    "package": "npm run compile && npx vsce package"
+  },
+  "dependencies": {
+    "better-sqlite3": "^9.2.2"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^18.17.0",
+    "@types/vscode": "^1.99.0",
+    "@typescript-eslint/eslint-plugin": "^5.62.0",
+    "@typescript-eslint/parser": "^5.62.0",
+    "eslint": "^8.57.0",
+    "typescript": "^4.9.5",
+    "vsce": "^2.15.0"
+  },
+  "packageManager": "pnpm@8.0.0"
+}
